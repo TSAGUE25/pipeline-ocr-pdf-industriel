@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 Package pipeline.
 
@@ -6,7 +6,7 @@ Contiendra plus tard :
 - batch processor
 - orchestration OCR
 - gestion quarantaine
-- routing priorités
+- routing priorit�s
 
 Init volontairement minimal pour validation structure.
 """
