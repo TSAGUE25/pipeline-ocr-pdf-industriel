@@ -1,0 +1,226 @@
+# ==============================================================
+# .gitignore
+# ==============================================================
+#
+# Objet :
+# -------
+# Indique à Git quels fichiers et dossiers NE PAS suivre ni envoyer
+# sur GitHub/GitLab.
+#
+# Pourquoi c'est crucial pour ce projet :
+# ----------------------------------------
+# 1) CONFIDENTIALITÉ : les PDFs EDF/CNPE sont des documents métier
+#    sensibles → ils ne doivent JAMAIS se retrouver sur GitHub
+# 2) TAILLE : 10 000 PDFs = plusieurs gigaoctets → ingérable sur Git
+# 3) PERTINENCE : les fichiers générés (Excel, logs, __pycache__)
+#    ne sont pas du code source → inutile de les versionner
+# 4) SÉCURITÉ : les fichiers .env peuvent contenir des mots de passe
+#
+# Comment ça fonctionne :
+# -----------------------
+# Git lit ce fichier et ignore silencieusement tout ce qui y est listé.
+# Les fichiers ignorés restent sur votre machine, ils ne sont
+# simplement pas envoyés sur le dépôt distant.
+#
+# Syntaxe rapide :
+#   *.pdf      → tous les fichiers .pdf
+#   output/    → tout le dossier output/
+#   !important → exception : ne PAS ignorer ce fichier
+# ==============================================================
+
+
+# ==============================================================
+# 🔒 DONNÉES MÉTIER — CONFIDENTIELLES (priorité absolue)
+# ==============================================================
+# Les PDFs EDF/CNPE ne doivent JAMAIS être poussés sur Git.
+# Même sur un dépôt privé, c'est une bonne pratique de sécurité.
+
+# Environnements virtuels Python (nommage local du projet)
+ocr-env_311/
+ocr-env_3.11/
+ocr-env*/
+
+# Dossiers et fichiers Claude Code (configuration locale)
+.claude/
+CLAUDE.md
+
+# Dossiers de données EDF — CONFIDENTIELS
+CDC_LIBELLE_2026/
+PDF_complet/
+PDF_tries/
+echan_details/
+output_echan/
+test_out/
+
+# Documents Word (cahiers des charges, libellés attendus)
+*.docx
+*.doc
+
+*.pdf
+*.PDF
+
+
+# ==============================================================
+# 📊 FICHIERS DE RÉSULTATS (générés automatiquement)
+# ==============================================================
+# Ces fichiers sont produits par le pipeline — pas du code source.
+# Chaque utilisateur génère les siens localement.
+
+*.xlsx
+*.xls
+*.jsonl
+*.json
+*.csv
+*.log
+
+
+# ==============================================================
+# 📁 DOSSIERS DE SORTIE (créés automatiquement au lancement)
+# ==============================================================
+
+# Dossier de sortie principal
+output/
+
+# Dossier de quarantaine
+quarantine/
+
+# Dossiers de logs
+logs/
+
+# Dossiers OCR debug
+ocr_dump_out/
+debug/
+
+
+# ==============================================================
+# 🐍 PYTHON — Fichiers générés automatiquement
+# ==============================================================
+# Ces fichiers sont créés par Python à l'exécution.
+# Ils sont spécifiques à chaque machine et inutiles sur Git.
+
+# Bytecode compilé
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# mypy
+.mypy_cache/
+
+
+# ==============================================================
+# 🌍 ENVIRONNEMENT VIRTUEL PYTHON
+# ==============================================================
+# Chaque développeur crée son propre environnement virtuel.
+# Ne JAMAIS partager le venv/ — il est lié à la machine locale.
+
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+
+# ==============================================================
+# 🔑 FICHIERS DE CONFIGURATION SENSIBLES
+# ==============================================================
+# Ces fichiers peuvent contenir des mots de passe, clés API,
+# tokens d'accès — NE JAMAIS les pousser sur Git.
+
+.env
+.env.local
+.env.production
+*.key
+*.pem
+secrets.py
+config_local.py
+
+
+# ==============================================================
+# 🔄 ÉTAT DE REPRISE (spécifique à chaque machine)
+# ==============================================================
+# Le fichier d'état (arrêt/reprise) est propre à chaque run local.
+
+run_state.json
+*.tmp
+*.temp
+
+
+# ==============================================================
+# 🖥️ ÉDITEURS ET IDEs
+# ==============================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+
+# ==============================================================
+# 💻 SYSTÈMES D'EXPLOITATION
+# ==============================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+
+# ==============================================================
+# 📦 PACKAGING ET DISTRIBUTION
+# ==============================================================
+
+# PyInstaller (si vous créez un .exe)
+*.spec
+dist/
+build/
+
+
+# ==============================================================
+# ✅ EXCEPTIONS — Fichiers à TOUJOURS inclure malgré les règles
+# ==============================================================
+# Exemple : si vous avez un dossier output/ mais voulez garder
+# un fichier exemple dedans.
+
+# !output/exemple_resultats.xlsx
+# !config/sample_config.json

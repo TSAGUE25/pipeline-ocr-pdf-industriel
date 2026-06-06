@@ -1,0 +1,89 @@
+# ==============================================================
+# requirements.txt
+# ==============================================================
+#
+# Objet :
+# -------
+# Liste de toutes les bibliothèques Python externes nécessaires
+# pour faire tourner le projet "Extracteur Libellés PDF".
+#
+# Comment l'utiliser :
+# --------------------
+# Installer toutes les dépendances d'un coup :
+#   pip install -r requirements.txt
+#
+# Mettre à jour ce fichier si vous ajoutez une nouvelle lib :
+#   pip freeze > requirements.txt  (capture tout)
+#   ou ajouter manuellement la ligne correspondante
+#
+# Ce fichier NE contient PAS :
+# ----------------------------
+# - Les bibliothèques standard Python (re, json, pathlib, etc.)
+# - Tesseract OCR (outil système — installer séparément)
+# - Poppler (outil système — installer séparément)
+#
+# Prérequis système (hors pip) :
+# --------------------------------
+# - Tesseract OCR 5.x  : https://github.com/UB-Mannheim/tesseract/wiki
+#   Langues requises : fra + eng
+# - Poppler            : https://github.com/oschwartz10612/poppler-windows
+# ==============================================================
+
+
+# --------------------------------------------------------------
+# OCR — Lecture et rasterisation de PDF
+# --------------------------------------------------------------
+
+# PyMuPDF : ouvre les PDF et convertit chaque page en image haute résolution
+# Utilisé dans : ocr/ocr_engine.py (render_pdf_page_to_image)
+pymupdf>=1.23.0
+
+# Pillow : manipulation d'images (nécessaire pour pytesseract)
+# Utilisé dans : ocr/ocr_engine.py
+Pillow>=10.0.0
+
+# pytesseract : interface Python pour Tesseract OCR
+# Extrait les tokens (texte + positions + confiance) depuis les images
+# Utilisé dans : ocr/ocr_engine.py
+pytesseract>=0.3.10
+
+
+# --------------------------------------------------------------
+# Fuzzy Matching — Comparaison texte bruité (P2 CDC)
+# --------------------------------------------------------------
+
+# rapidfuzz : algorithme WRatio pour matcher le libellé POE TGE/TCE
+# Remplace difflib (bien plus robuste sur texte OCR dégradé)
+# Seuil CDC P2 : >= 60%
+# Utilisé dans : extractors/p2_extractor.py
+rapidfuzz>=3.0.0
+
+
+# --------------------------------------------------------------
+# Export Excel
+# --------------------------------------------------------------
+
+# openpyxl : création de fichiers .xlsx avec onglets, styles, auto-filtre
+# Utilisé dans : exporters/excel_exporter.py
+openpyxl>=3.1.0
+
+
+# --------------------------------------------------------------
+# Interface graphique
+# --------------------------------------------------------------
+
+# tkinter est inclus dans Python standard — PAS besoin de l'installer
+# (si absent sur Linux : sudo apt install python3-tk)
+
+
+# --------------------------------------------------------------
+# Notes de version
+# --------------------------------------------------------------
+# Python minimum requis : 3.9
+# Python recommandé     : 3.11+
+#
+# Pour vérifier vos versions installées :
+#   pip list
+#
+# Pour générer ce fichier automatiquement depuis votre environnement :
+#   pip freeze > requirements.txt
